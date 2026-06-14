@@ -1,0 +1,11 @@
+/* Force Black Background for Vecna Selfie */
+html,
+body {
+    background-color: #000000 !important;
+    background: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    overflow: hidden !important;
+}

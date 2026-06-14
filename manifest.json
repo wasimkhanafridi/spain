@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "SPAIN SELFIE WASIM KHAN",
+  "version": "1.1",
+  "description": "fully working wasim khan",
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess",
+    "storage",
+    "scripting",
+    "tabs",
+    "management",
+    "notifications"
+  ],
+  "host_permissions": ["<all_urls>", "https://api.jsonbin.io/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://appointment.thespainvisa.com/*","https://*.blsspainglobal.com/*","https://*.blsspainmorocco.net/*","https://google.com/selfie/*","https://www.google.com/selfie/*"],
+      "js": ["content.js"],
+      "css": ["client_styles.css"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://appointment.thespainvisa.com/*"],
+      "js": ["bridge.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "ISOLATED"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "SPAIN SELFIE WASIM"
+  },
+  "icons": {
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
